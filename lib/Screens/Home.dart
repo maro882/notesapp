@@ -54,18 +54,8 @@ class NotesScreen extends StatelessWidget {
               ],
             ),
 
-            // Displaying total number of notes
-            Consumer<NotesAppProvider>(
-              builder: (context, noteObject, child) {
-                final total = noteObject.datamodel?.notes.length ?? 0;
-                return Text(
-                  "$total Notes", // Show total notes count
-                  style: const TextStyle(color: Colors.white, fontSize: 18),
-                );
-              },
-            ),
+
             const SizedBox(height: 20), // Spacing between elements
-            // Main notes list container
             Expanded(
               child: Container(
                 padding: const EdgeInsets.all(20),

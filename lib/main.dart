@@ -21,6 +21,7 @@ class MyApp extends StatelessWidget {
     ],
     child: MaterialApp(
       home: LoginScreen(),
+      debugShowCheckedModeBanner: false,
     ),
     );
   }

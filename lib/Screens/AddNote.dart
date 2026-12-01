@@ -47,7 +47,6 @@ class AddNote extends StatelessWidget {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(30),
               ),
-              prefixIcon: const Icon(Icons.title),
               hintText: "Title",
             ),
           ),
@@ -61,7 +60,7 @@ class AddNote extends StatelessWidget {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(30),
               ),
-              prefixIcon: const Icon(Icons.description_outlined),
+
               hintText: "Description",
             ),
           ),
