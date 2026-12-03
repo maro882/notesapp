@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../Custom_Widgets/custom_text_field.dart';
+import '../widgets/custom_text_field.dart';
 import '../Providers/profile_provider.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -9,7 +9,7 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ProfileAppProvider profileObject = Provider.of(context,listen: true);
+    ProfileAppProvider profileObject = Provider.of(context, listen: true);
     final profile = profileObject.profileModel;
 
     final formKey = GlobalKey<FormState>();
@@ -101,13 +101,12 @@ class ProfileScreen extends StatelessWidget {
                     onPressed: () async {
                       if (formKey.currentState!.validate()) {
                         // PUT, then the provider calls GET to reload the data
-                        final success =
-                        await profileObject.updateProfileProvider(
-                          name: nameController.text.trim(),
-                          email: emailController.text.trim(),
-                          phone: phoneController.text.trim(),
-                        );
-
+                        final success = await profileObject
+                            .updateProfileProvider(
+                              name: nameController.text.trim(),
+                              email: emailController.text.trim(),
+                              phone: phoneController.text.trim(),
+                            );
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
@@ -116,8 +115,9 @@ class ProfileScreen extends StatelessWidget {
                                   ? "Profile updated successfully"
                                   : "Update Failed",
                             ),
-                            backgroundColor:
-                            success ? Colors.blueGrey : Colors.redAccent,
+                            backgroundColor: success
+                                ? Colors.blueGrey
+                                : Colors.redAccent,
                           ),
                         );
                       }

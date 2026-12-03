@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:notesapp/Providers/auth_provider.dart';
 import 'package:provider/provider.dart';
-import '../Custom_Widgets/custom_text_field.dart';
-import '../providers/auth_provider.dart';
-import 'Login.dart';
 
+import '../widgets/custom_text_field.dart';
+import 'Login.dart';
 
 class SignUpScreen extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
@@ -12,15 +12,12 @@ class SignUpScreen extends StatelessWidget {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
-  TextEditingController();
+      TextEditingController();
 
   SignUpScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    var authProviderObject = Provider.of<AuthProvider>(
-      context,
-      listen: false,
-    );
+    var authProviderObject = Provider.of<AuthProvider>(context, listen: false);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -50,7 +47,6 @@ class SignUpScreen extends StatelessWidget {
                 //     height: 100,
                 //   ),
                 // ),
-
                 const SizedBox(height: 5),
 
                 const Center(
@@ -159,11 +155,11 @@ class SignUpScreen extends StatelessWidget {
                       if (formKey.currentState!.validate()) {
                         bool success = await authProviderObject
                             .signUpDataProvider(
-                          name: nameController.text,
-                          email: emailController.text,
-                          phone: phoneController.text,
-                          password: passwordController.text,
-                        );
+                              name: nameController.text,
+                              email: emailController.text,
+                              phone: phoneController.text,
+                              password: passwordController.text,
+                            );
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(

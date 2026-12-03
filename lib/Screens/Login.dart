@@ -1,9 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:notesapp/Screens/SignUp.dart';
 import 'package:provider/provider.dart';
-import '../Custom_Widgets/custom_text_field.dart';
+
+import '../widgets/custom_text_field.dart';
+
 import 'package:notesapp/Providers/auth_provider.dart';
-import 'signup.dart';
+
 import 'Home.dart';
+
 class LoginScreen extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
@@ -12,10 +16,7 @@ class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    var authProviderObject = Provider.of<AuthProvider>(
-      context,
-      listen: false,
-    );
+    var authProviderObject = Provider.of<AuthProvider>(context, listen: false);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -36,7 +37,6 @@ class LoginScreen extends StatelessWidget {
                 //     height: 120,
                 //   ),
                 // ),
-
                 const SizedBox(height: 10),
 
                 const Center(
@@ -95,9 +95,9 @@ class LoginScreen extends StatelessWidget {
                       if (formKey.currentState!.validate()) {
                         bool success = await authProviderObject
                             .loginDataProvider(
-                          email: emailController.text,
-                          password: passwordController.text,
-                        );
+                              email: emailController.text,
+                              password: passwordController.text,
+                            );
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(

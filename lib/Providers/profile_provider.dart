@@ -1,6 +1,7 @@
 // Providers/profile_provider.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notesapp/Models/profile_model.dart';
+
 import '../Services/profile_services.dart';
 
 class ProfileAppProvider extends ChangeNotifier {

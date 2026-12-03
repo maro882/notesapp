@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:notesapp/Models/auth_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/auth_model.dart';
 
 class AuthServices {
   static Dio dio = Dio();
-  static const String baseUrl = "https://notesapiapp.runasp.net/api";
+  static const String baseUrl = "https://192.168.10.32:5300/api";
 
   static Future<AuthModel> loginData({
     required String email,
@@ -21,7 +21,10 @@ class AuthServices {
       if (model.status) {
         SharedPreferences prefs = await SharedPreferences.getInstance();
 
-        await prefs.setString("token", model.data!["token"]); // i want only token
+        await prefs.setString(
+          "token",
+          model.data!["token"],
+        ); // i want only token
         // await prefs.setInt("id", model.data!["user"]["id"]);
         // await prefs.setString("name", model.data!["user"]["name"]);
         // await prefs.setString("email", model.data!["user"]["email"]);

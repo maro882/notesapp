@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileServices {
   static final Dio dio = Dio();
-  static const String baseUrl = "https://notesapiapp.runasp.net/api";
+  static const String baseUrl = "https://192.168.10.32:5300/api";
 
   static Future<Options> _authOptions() async {
     final prefs = await SharedPreferences.getInstance();
@@ -35,11 +35,7 @@ class ProfileServices {
     try {
       await dio.put(
         "$baseUrl/Profile",
-        data: {
-          "name": name,
-          "email": email,
-          "phone": phone,
-        },
+        data: {"name": name, "email": email, "phone": phone},
         options: await _authOptions(),
       );
     } on DioException catch (e) {

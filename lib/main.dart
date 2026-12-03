@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notesapp/Providers/auth_provider.dart';
 import 'package:notesapp/Providers/notes_provider.dart';
 import 'package:notesapp/Providers/profile_provider.dart';
@@ -14,15 +14,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(providers: [
-      ChangeNotifierProvider(create: (context) => AuthProvider(),),
-      ChangeNotifierProvider(create: (context) => NotesAppProvider(),),
-      ChangeNotifierProvider(create: (context) => ProfileAppProvider(),)
-    ],
-    child: MaterialApp(
-      home: LoginScreen(),
-      debugShowCheckedModeBanner: false,
-    ),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => AuthProvider()),
+        ChangeNotifierProvider(create: (context) => NotesAppProvider()),
+        ChangeNotifierProvider(create: (context) => ProfileAppProvider()),
+      ],
+      child: MaterialApp(
+        home: LoginScreen(),
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

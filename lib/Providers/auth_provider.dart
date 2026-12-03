@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:notesapp/Models/auth_model.dart';
+
 import '../Services/auth_services.dart';
-import '../models/auth_model.dart';
 
 class AuthProvider extends ChangeNotifier {
   AuthModel? authModel;
